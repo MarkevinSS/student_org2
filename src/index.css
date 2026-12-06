@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #14253b;
+    background: #f4f7fb;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button, input, select, textarea { font: inherit; }
+
+  button { -webkit-tap-highlight-color: transparent; }
+
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 3px solid rgb(59 130 246 / 45%);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+  }
+}
+
+#root { min-height: 100vh; }
+
+.portal-main {
+  background-image: radial-gradient(ellipse at 50% 0%, rgb(219 234 254 / 22%), transparent 52%);
+}
+
+.portal-logo-frame {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid rgb(226 232 240 / 90%);
+  box-shadow: 0 5px 16px rgb(15 23 42 / 9%);
+}
+
+.portal-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.portal-header-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.portal-nav {
+  justify-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(58vw, 850px);
+  min-width: 0;
+  overflow: visible;
+}
+
+.portal-nav button { white-space: nowrap; }
+
+.portal-brand {
+  min-width: 0;
+  justify-self: start;
+}
+
+.portal-header-row > div:last-child {
+  justify-self: end;
+}
+
+.portal-brand-copy {
+  min-width: 0;
+  max-width: clamp(140px, 22vw, 300px);
+}
+
+.portal-brand-title,
+.portal-brand-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uacsc-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgb(96 165 250 / 28%), transparent 38%),
+    linear-gradient(112deg, #0b1736 0%, #12366d 58%, #245da8 100%);
+  box-shadow: 0 18px 42px rgb(18 54 109 / 20%);
+}
+
+.uacsc-hero::after {
+  position: absolute;
+  content: "";
+  width: 260px;
+  height: 260px;
+  right: 12%;
+  top: -205px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgb(255 255 255 / 4%), 0 0 0 56px rgb(255 255 255 / 3%);
+  pointer-events: none;
+}
+
+.uacsc-hero > * { position: relative; z-index: 1; }
+
+/* Organization dashboards keep the page light and let each RSO's own
+   configured palette provide the accent color. */
+.rso-dashboard {
+  --org-primary: #4f46e5;
+  --org-primary-hover: #4338ca;
+  --org-tint: #eef2ff;
+  --org-border: #c7d2fe;
+  --org-ink: #3730a3;
+  --org-strong: color-mix(in srgb, var(--org-primary) 52%, #0b1736);
+  --org-strong-hover: color-mix(in srgb, var(--org-primary) 58%, #050b18);
+  --org-wash: color-mix(in srgb, var(--org-primary) 6%, white);
+}
+
+.rso-dashboard .rso-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--org-primary) 28%, transparent), transparent 38%),
+    linear-gradient(112deg, var(--org-strong) 0%, color-mix(in srgb, var(--org-primary) 52%, #122b50) 100%);
+  border-color: color-mix(in srgb, var(--org-primary) 35%, #17345f);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--org-primary) 18%, transparent);
+}
+
+.rso-dashboard .rso-hero::before {
+  position: absolute;
+  content: "";
+  width: 260px;
+  height: 260px;
+  right: 12%;
+  top: -205px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgb(255 255 255 / 4%), 0 0 0 56px rgb(255 255 255 / 3%);
+  pointer-events: none;
+}
+
+.rso-dashboard .rso-hero > * { position: relative; z-index: 1; }
+.rso-dashboard .rso-hero h1 { color: white; }
+.rso-dashboard .rso-hero [class~="text-slate-500"],
+.rso-dashboard .rso-hero [class~="text-slate-600"] { color: rgb(239 246 255 / 88%) !important; }
+.rso-dashboard .rso-hero [class~="text-slate-300"] { color: rgb(191 219 254 / 78%) !important; }
+.rso-dashboard .rso-hero [class~="text-emerald-700"] { color: #bbf7d0 !important; }
+.rso-dashboard .rso-hero [class~="text-emerald-600"] { color: #a7f3d0 !important; }
+
+.rso-event-form {
+  border-top-color: rgb(226 232 240 / 35%) !important;
+}
+
+.rso-event-form h3,
+.rso-event-form label {
+  color: #fff !important;
+}
+
+.rso-event-form p {
+  color: rgb(226 232 240 / 88%) !important;
+}
+
+.rso-event-form :is(input, select, textarea) {
+  color: #fff !important;
+  color-scheme: dark;
+  background-color: rgb(15 23 42 / 24%) !important;
+  border-color: rgb(226 232 240 / 58%) !important;
+}
+
+.rso-event-form :is(input, select, textarea)::placeholder {
+  color: rgb(226 232 240 / 65%) !important;
+}
+
+.rso-event-form select option {
+  color: #fff;
+  background-color: #26364d;
+}
+
+.rso-event-form input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.rso-event-form button[type="button"] {
+  color: #fff !important;
+  background-color: rgb(15 23 42 / 38%) !important;
+}
+
+.rso-event-form button[type="button"]:hover {
+  background-color: rgb(15 23 42 / 58%) !important;
+}
+
+.rso-event-form .bg-rose-50 {
+  color: #ffe4e6 !important;
+  background-color: rgb(136 19 55 / 35%) !important;
+  border-color: rgb(251 113 133 / 45%) !important;
+}
+
+.rso-event-form .bg-emerald-50 {
+  color: #d1fae5 !important;
+  background-color: rgb(6 95 70 / 32%) !important;
+}
+
+.rso-dashboard :is(.bg-white.rounded-3xl, .bg-white.rounded-2xl) {
+  border-color: color-mix(in srgb, var(--org-primary) 13%, #e2e8f0);
+  box-shadow: 0 8px 26px rgb(15 23 42 / 4%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.rso-dashboard .grid > .bg-white.rounded-2xl {
+  border-top: 3px solid color-mix(in srgb, var(--org-primary) 62%, white);
+}
+
+.rso-dashboard [class~="bg-indigo-600"],
+.portal-themed-header.is-rso-header [class~="bg-indigo-600"] {
+  background-color: var(--org-strong) !important;
+}
+
+.rso-dashboard [class~="hover:bg-indigo-700"]:hover,
+.portal-themed-header.is-rso-header [class~="hover:bg-indigo-700"]:hover {
+  background-color: var(--org-strong-hover) !important;
+}
+
+.rso-dashboard [class~="text-indigo-600"],
+.rso-dashboard [class~="text-indigo-700"],
+.portal-themed-header.is-rso-header [class~="text-indigo-600"] {
+  color: var(--org-ink) !important;
+}
+
+.rso-dashboard [class~="bg-indigo-50"],
+.portal-themed-header.is-rso-header [class~="bg-indigo-50"] {
+  background-color: var(--org-tint) !important;
+}
+
+.rso-dashboard [class~="border-indigo-100"],
+.rso-dashboard [class~="border-indigo-200"] {
+  border-color: var(--org-border) !important;
+}
+
+.rso-dashboard :is(input, select, textarea):focus {
+  border-color: var(--org-primary) !important;
+  --tw-ring-color: color-mix(in srgb, var(--org-primary) 30%, transparent) !important;
+}
+
+.rso-dashboard tbody tr:hover { background-color: var(--org-wash); }
+
+.rso-dashboard .rso-hero h1 { letter-spacing: -.035em; }
+
+.rso-dashboard .portal-logo-frame {
+  border-color: color-mix(in srgb, var(--org-primary) 18%, white);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--org-primary) 12%, transparent);
+}
+
+.portal-themed-header.is-rso-header .portal-nav {
+  border-color: color-mix(in srgb, var(--org-primary) 16%, #e2e8f0);
+  background: color-mix(in srgb, var(--org-primary) 4%, #f8fafc);
+}
+
+.portal-themed-header.is-rso-header {
+  --org-strong: color-mix(in srgb, var(--org-primary) 52%, #0b1736);
+  --org-strong-hover: color-mix(in srgb, var(--org-primary) 58%, #050b18);
+}
+
+@media (max-width: 767px) {
+  .portal-header-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto !important;
+    min-height: 4.25rem;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    padding-block: .5rem;
+  }
+
+  .portal-header-row > nav {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -.25rem;
+    border-radius: .75rem;
+  }
+
+  .portal-header-row > nav::-webkit-scrollbar { display: none; }
+  .portal-header-row > nav button { font-size: .75rem; }
+}
+
+@media (max-width: 430px) {
+  .portal-brand-copy { max-width: 185px; }
+  .portal-brand-subtitle { display: none; }
+}
+
+/* More consistent panels across the existing dashboards and forms. */
+main :is(.bg-white.rounded-3xl, .bg-white.rounded-2xl) {
+  border-color: rgb(226 232 240 / 90%);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 4%);
+}
+
+main :is(input, select, textarea) {
+  border-radius: .7rem;
+}
+
+main :is(button, a) { transition-duration: 160ms; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border: 2px solid #f1f5f9; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+

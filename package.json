@@ -1,0 +1,45 @@
+{
+  "name": "student-org-evaluation-form",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n \"SERVER,VITE\" -c \"blue,green\" \"node --watch server/src/server.js\" \"vite\"",
+    "dev:frontend": "vite",
+    "dev:backend": "node server/src/server.js",
+    "seed": "node server/src/seed.js",
+    "predb:push": "node scripts/check-env.js",
+    "db:push": "prisma db push",
+    "setup": "npm run db:push && npm run seed",
+    "env:check": "node scripts/diagnose-env.js",
+    "test:backend": "node server/test/backend.test.js",
+    "test:presidency": "node --test server/test/presidency.test.js",
+    "build": "prisma generate && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.4.1",
+    "bcryptjs": "^3.0.3",
+    "canvas-confetti": "^1.9.4",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.7",
+    "oxlint": "^1.90.0",
+    "prisma": "^6.4.1",
+    "tailwindcss": "^4.3.4",
+    "vite": "^8.3.6"
+  }
+}
